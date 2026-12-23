@@ -1,6 +1,7 @@
 "use client";
 import {useEffect,useState} from "react";
 import Link from "next/link";
+import WebsiteSubmissionForm from "../components/WebsiteSubmissionForm";
 import {products} from "../lib/products";
 export function CampaignFocus(){
  const [grade,setGrade]=useState(null);
@@ -24,7 +25,9 @@ export default function CampaignLinks({product,hero=false}){
  const message="Hello Gloria, I would like information about "+(selected||"industrial minerals")+" (website campaign: "+(out.get("utm_source")==="nairaland"?"Nairaland":"online enquiry")+").";
  const wa="https://wa.me/2347055552429?text="+encodeURIComponent(message);
  return <div className={hero?"grid w-full min-w-0 gap-3 sm:grid-cols-2":"mt-3 grid grid-cols-1 gap-2 min-[360px]:grid-cols-2 text-sm font-semibold text-base_two"}>
- <Link prefetch={false} href={"/quote?"+out.toString()} className={hero?"rounded-lg bg-base_text px-4 py-4 text-center font-semibold text-base_color":"rounded-lg bg-emerald-50 px-3 py-3 text-center hover:bg-emerald-100"}>{hero?"Request a quotation":"Request quotation →"}</Link>
- <a href={wa} className={hero?"rounded-lg border border-white/40 px-4 py-4 text-center font-semibold text-white":"rounded-lg border border-emerald-200 px-3 py-3 text-center hover:bg-emerald-50"}>WhatsApp {hero?"our team":"→"}</a>
+ <a href="#quotation" onClick={()=>window.dispatchEvent(new CustomEvent("ziprus-select-mineral",{detail:selected}))} className={hero?"rounded-lg bg-base_two px-4 py-4 text-center font-semibold text-white":"rounded-lg bg-emerald-50 px-3 py-3 text-center hover:bg-emerald-100"}>{hero?"Request a quotation":"Request quotation →"}</a>
+ <a href={wa} className={hero?"rounded-lg border border-base_two px-4 py-4 text-center font-semibold text-base_two":"rounded-lg border border-emerald-200 px-3 py-3 text-center hover:bg-emerald-50"}>WhatsApp {hero?"our team":"→"}</a>
  </div>;
 }
+
+export function CampaignForm(){const [product,setProduct]=useState("");useEffect(()=>{const select=()=>{const p=new URLSearchParams(window.location.search).get("product");setProduct(products.find(x=>x.href.slice(1)===p||x.name===p)?.name||"")};select();const change=e=>setProduct(e.detail||"");window.addEventListener("ziprus-select-mineral",change);return()=>window.removeEventListener("ziprus-select-mineral",change)},[]);return <WebsiteSubmissionForm type="quotation" initialProduct={product}/>;}

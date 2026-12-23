@@ -7,7 +7,7 @@ export function CampaignFocus(){
  const [grade,setGrade]=useState(null);
  useEffect(()=>{const requested=new URLSearchParams(window.location.search).get("product");setGrade(products.find(p=>p.href.slice(1)===requested||p.name===requested)||null)},[]);
  if(!grade)return null;
- return <section aria-label="Selected mineral" className="mx-auto max-w-7xl px-5 pt-10 md:px-10"><div className="rounded-2xl bg-emerald-50 p-6 md:flex md:items-center md:justify-between md:gap-6"><div><p className="text-xs font-semibold uppercase tracking-widest text-base_two">Your selected mineral</p><h2 className="mt-2 text-2xl font-bold">{grade.name}</h2><p className="mt-2 text-gray-700">{grade.description}</p><a className="mt-3 inline-block font-semibold text-base_two underline" href={"#grade-"+grade.href.slice(1)}>Explore this grade</a></div><CampaignLinks product={grade.name}/></div></section>;
+ return <section aria-label="Selected mineral" className="mx-auto max-w-7xl px-5 pt-10 md:px-10"><div className="rounded-2xl bg-emerald-50 p-6 md:flex md:items-center md:justify-between md:gap-6"><div><p className="text-xs font-semibold uppercase tracking-widest text-base_two">Your selected mineral</p><h2 className="mt-2 text-2xl font-bold">{grade.name}</h2><p className="mt-2 text-gray-700">{grade.description}</p><a className="mt-3 inline-block font-semibold text-base_two underline" onClick={()=>{const el=document.getElementById("grade-"+grade.href.slice(1));if(el?.closest("details"))el.closest("details").open=true;}} href={"#grade-"+grade.href.slice(1)}>Explore this grade</a></div><CampaignLinks product={grade.name}/></div></section>;
 }
 export default function CampaignLinks({product,hero=false}){
  const [query,setQuery]=useState("");

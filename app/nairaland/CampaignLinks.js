@@ -15,9 +15,10 @@ export default function CampaignLinks({product,hero=false}){
  const requested=params.get("product");
  const selected=product||products.find(p=>p.href.slice(1)===requested||p.name===requested)?.name||"";
  const out=new URLSearchParams();
+ out.set("ziprus_campaign_source","nairaland");
  if(selected)out.set("product",selected);
  for(const [key,fallback] of [["utm_source","nairaland"],["utm_medium","forum"],["utm_campaign",""]]){
-  const value=(params.get(key)||fallback).trim().slice(0,200);
+  const value=(key==="utm_source"?"nairaland":params.get(key)||fallback).trim().slice(0,200);
   if(value)out.set(key,value);
  }
  const message="Hello Gloria, I would like information about "+(selected||"industrial minerals")+" (website campaign: "+(out.get("utm_source")==="nairaland"?"Nairaland":"online enquiry")+").";

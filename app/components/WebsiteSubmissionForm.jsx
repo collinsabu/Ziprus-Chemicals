@@ -16,7 +16,7 @@ export default function WebsiteSubmissionForm({type, dark=false, initialProduct=
   widget.current=window.turnstile.render(container.current,{sitekey:siteKey,size:"flexible",callback:setToken,"expired-callback":()=>setToken(""),"error-callback":()=>{setToken("");setError("Verification unavailable. Please retry.");}});
   return ()=>{if(widget.current!=null)window.turnstile.remove(widget.current);widget.current=null;};
  },[ready,reference]);
- const field=(compact?"bg-gray-50 ":"bg-white ")+"w-full rounded-lg px-3 py-2 text-slate-900 shadow-sm ring-1 ring-gray-300 focus:outline-none focus:ring-2 focus:ring-green-700";
+ const field="bg-white "+"w-full rounded-lg px-3 py-2 text-slate-900 shadow-sm ring-1 ring-gray-300 focus:outline-none focus:ring-2 focus:ring-green-700";
  async function submit(e){
   e.preventDefault();if(lock.current)return;setError("");
   if(!token){setError("Please complete verification.");return;}
@@ -38,7 +38,7 @@ export default function WebsiteSubmissionForm({type, dark=false, initialProduct=
   finally{clearTimeout(timeout);setBusy(false);lock.current=false;setToken("");if(widget.current!=null){try{window.turnstile?.reset(widget.current);}catch{setError("Please refresh the page if verification does not restart.");}}}
  }
  if(reference)return <div role="status" className="rounded-xl bg-green-50 p-5 text-green-900 shadow-sm"><h3 className="font-bold">Thank you. Your request has been received.</h3><p className="mt-2 break-all text-sm">Reference: {reference}</p><p className="mt-2 text-sm">{type==="order"?"This is an order request, not a confirmed order.":"Our team will review your submission."}</p></div>;
- return <form onSubmit={submit} className={"mx-auto w-full max-w-2xl space-y-4 rounded-xl "+(compact?"p-0 shadow-none":"p-4 sm:p-6 shadow-lg")+"  "+(dark?"bg-base_two text-white":"bg-white text-slate-900")}>
+ return <form onSubmit={submit} className={"mx-auto w-full max-w-2xl space-y-4 rounded-xl "+(compact?"p-0 shadow-none":"p-4 sm:p-6 shadow-lg")+"  "+(dark?"bg-base_two text-white":compact?"bg-transparent text-slate-900":"bg-white text-slate-900")}>
  <Script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" strategy="afterInteractive" onReady={()=>setReady(true)} onError={()=>setError("Verification could not load.")}/>
  <fieldset disabled={busy} className="space-y-4">
  <div className="grid gap-4 sm:grid-cols-2"><label className="block text-sm">Full name *<input className={field} name="fullName" autoComplete="name" required maxLength={200}/></label>{!career&&<label className="block text-sm">Company {commercial?"*":""}<input className={field} name="companyName" autoComplete="organization" required={commercial} maxLength={200}/></label>}

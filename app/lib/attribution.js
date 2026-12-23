@@ -1,16 +1,19 @@
-// In-memory only: no cookies or browser storage. Retained across client-side navigation.
+// In-memory attribution only; no storage, network requests or cookies.
 let attribution;
 export function captureAttribution(){
  if(typeof window==="undefined")return;
  const params=new URLSearchParams(window.location.search);
  const clean=(v,n=200)=>String(v||"").trim().slice(0,n);
- const source=clean(params.get("utm_source"));
- const medium=clean(params.get("utm_medium"))||(window.location.pathname==="/nairaland"?"forum":"");
- if(attribution&&!source)return attribution;
- // Preserve the original landing page when a campaign link carries the same source forward.
- if(attribution&&source===attribution.source&&clean(params.get("utm_campaign"))===attribution.campaign&&medium===attribution.medium)return attribution;
+ const path=window.location.pathname;
+ const campaignPage=path.replace(/\/$/,"")==="/nairaland";
+ const explicit=clean(params.get("utm_source"));
+ const campaign=clean(params.get("utm_campaign"));
+ const medium=clean(params.get("utm_medium"));
  let ref="";
  try{const url=new URL(document.referrer);if(url.origin!==window.location.origin&&url.hostname.replace(/^www\./,"")!==window.location.hostname.replace(/^www\./,""))ref=url.hostname;}catch{}
- attribution={source:source||(window.location.pathname==="/nairaland"?"nairaland":ref||"direct"),medium:medium||(ref?"referral":""),campaign:clean(params.get("utm_campaign")),landingPage:clean(window.location.pathname,500)};
+ const source=explicit||(campaignPage?"nairaland":attribution?.source||ref||"direct");
+ if(attribution&&!explicit&&!campaignPage)return attribution;
+ const same=attribution?.source===source;
+ attribution={source,medium:medium||(same?attribution.medium:"")||(campaignPage?"forum":ref?"referral":""),campaign:campaign||(same?attribution.campaign:""),landingPage:same?attribution.landingPage:clean(path,500)};
  return attribution;
 }

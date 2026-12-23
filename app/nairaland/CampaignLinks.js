@@ -23,8 +23,8 @@ export default function CampaignLinks({product,hero=false}){
  }
  const message="Hello Gloria, I would like information about "+(selected||"industrial minerals")+" (website campaign: "+(out.get("utm_source")==="nairaland"?"Nairaland":"online enquiry")+").";
  const wa="https://wa.me/2347055552429?text="+encodeURIComponent(message);
- return <div className={hero?"grid w-full gap-3 sm:grid-cols-2":"mt-3 flex flex-wrap gap-4 text-sm font-semibold text-base_two"}>
- <Link prefetch={false} href={"/quote?"+out.toString()} className={hero?"rounded-lg bg-base_text px-4 py-3 text-center font-semibold text-base_color":"hover:underline"}>{hero?"Request a quotation":"Request quotation →"}</Link>
- <a href={wa} className={hero?"rounded-lg border border-white/40 px-4 py-3 text-center font-semibold text-white":"hover:underline"}>WhatsApp {hero?"our team":"→"}</a>
+ return <div className={hero?"grid w-full min-w-0 gap-3 sm:grid-cols-2":"mt-3 grid grid-cols-1 gap-2 min-[360px]:grid-cols-2 text-sm font-semibold text-base_two"}>
+ <Link prefetch={false} href={"/quote?"+out.toString()} className={hero?"rounded-lg bg-base_text px-4 py-4 text-center font-semibold text-base_color":"rounded-lg bg-emerald-50 px-3 py-3 text-center hover:bg-emerald-100"}>{hero?"Request a quotation":"Request quotation →"}</Link>
+ <a href={wa} className={hero?"rounded-lg border border-white/40 px-4 py-4 text-center font-semibold text-white":"rounded-lg border border-emerald-200 px-3 py-3 text-center hover:bg-emerald-50"}>WhatsApp {hero?"our team":"→"}</a>
  </div>;
 }

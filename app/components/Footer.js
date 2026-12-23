@@ -1,9 +1,11 @@
+"use client";
+import {usePathname} from "next/navigation";
 import Link from "next/link";
 import Image from "next/image";
 import logo from "./logo_white.png";
 import {FaYoutube,FaFacebookSquare,FaInstagram} from "react-icons/fa";
 const groups=[["Products",[["All products","/products"],["Calcium carbonate","/calcium-carbonate"],["Superfine calcium carbonate","/super-fine-calcium"],["Dolomite","/calcium-carbonate-dolomite"],["Animal feed limestone","/animal-feed-limestone"],["Glass grade limestone","/glass-grade-limestone"]]],["Company",[["Industries we serve","/industries"],["Nigeria & West Africa","/markets"],["About us","/about"],["Contact us","/contact"],["Careers","/career"],["FAQ","/faq"],["Our guarantee","/guarantee"],["Partnership","/partnership"],["Customer stories","/testimonial"],["Our impact","/impact"],["Auchi weather","/weather"],["News & insights","https://blog.zipruschemicals.com/"]]]];
-export default function Footer(){return <footer className="bg-base_color text-white">
+export default function Footer(){const path=usePathname();if(path==="/nairaland")return <footer className="bg-base_color text-white"><div className="mx-auto max-w-7xl px-4 py-7 sm:px-6 lg:px-10"><h2 className="text-xl font-bold">Let’s discuss your requirements.</h2><address className="mt-3 space-y-1 not-italic text-emerald-100"><a className="block" href="tel:+2347055552429">+234 705 555 2429</a><a className="block break-words" href="mailto:info@zipruschemicals.com">info@zipruschemicals.com</a><p>Ikpeshi, Edo State, Nigeria</p></address><div className="mt-6 border-t border-white/20 pt-4 text-sm text-emerald-100">© {new Date().getFullYear()} Ziprus Chemicals Limited · <Link href="/policy">Privacy policy</Link></div></div></footer>;return <footer className="bg-base_color text-white">
 <div className="mx-auto max-w-7xl px-6 py-12">
 <div className="mb-10 flex flex-col items-start justify-between gap-5 rounded-2xl bg-base_two p-6 sm:flex-row sm:items-center sm:p-8"><div><h2 className="text-2xl font-bold">Let’s discuss your mineral requirements.</h2><p className="mt-2 text-emerald-50">Connect with our sales team in Nigeria.</p></div><Link href="/#order-form" className="shrink-0 rounded-lg bg-base_text px-5 py-3 font-bold text-base_color">Request a quotation</Link></div>
 <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-4">

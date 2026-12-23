@@ -16,7 +16,7 @@ export default function WebsiteSubmissionForm({type, dark=false, initialProduct=
   widget.current=window.turnstile.render(container.current,{sitekey:siteKey,size:"flexible",callback:setToken,"expired-callback":()=>setToken(""),"error-callback":()=>{setToken("");setError("Verification unavailable. Please retry.");}});
   return ()=>{if(widget.current!=null)window.turnstile.remove(widget.current);widget.current=null;};
  },[ready,reference]);
- const field=(compact?"bg-gray-50 ":"")+"w-full rounded-lg bg-white px-3 py-2 text-slate-900 shadow-sm ring-1 ring-gray-300 focus:outline-none focus:ring-2 focus:ring-green-700";
+ const field=(compact?"bg-gray-50 ":"bg-white ")+"w-full rounded-lg px-3 py-2 text-slate-900 shadow-sm ring-1 ring-gray-300 focus:outline-none focus:ring-2 focus:ring-green-700";
  async function submit(e){
   e.preventDefault();if(lock.current)return;setError("");
   if(!token){setError("Please complete verification.");return;}
@@ -53,6 +53,6 @@ export default function WebsiteSubmissionForm({type, dark=false, initialProduct=
  <div ref={container} className="max-w-full overflow-hidden"/>
  {!siteKey&&<p role="status" className="rounded-lg bg-amber-50 p-3 text-sm text-slate-800">Online verification is unavailable on this website version. Please <a className="font-semibold underline" href="https://wa.me/2347055552429">contact our team on WhatsApp</a> for assistance.</p>}
  {error&&<p role="alert" className="rounded-lg bg-red-50 p-3 text-sm text-red-800">{error}</p>}
- <button type="submit" disabled={busy||!token||!siteKey} className="w-full rounded-lg bg-base_color px-5 py-3 font-semibold text-white shadow-sm hover:bg-lime-950 disabled:opacity-50">{busy?"Submitting…":({contact:"Send enquiry",order:"Request order",quotation:"Request quotation",callback:"Request callback",career:"Submit application"})[type]}</button>
+ <button type="submit" disabled={busy||!token||!siteKey} className="w-full rounded-lg bg-base_two px-5 py-3 font-semibold text-white shadow-sm hover:bg-lime-950 disabled:opacity-50">{busy?"Submitting…":({contact:"Send enquiry",order:"Request order",quotation:"Request quotation",callback:"Request callback",career:"Submit application"})[type]}</button>
  </form>;
 }

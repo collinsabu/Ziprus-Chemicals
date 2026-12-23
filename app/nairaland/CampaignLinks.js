@@ -25,8 +25,8 @@ export default function CampaignLinks({product,hero=false}){
  const message="Hello Gloria, I would like information about "+(selected||"industrial minerals")+" (website campaign: "+(out.get("utm_source")==="nairaland"?"Nairaland":"online enquiry")+").";
  const wa="https://wa.me/2347055552429?text="+encodeURIComponent(message);
  return <div className={hero?"grid w-full min-w-0 gap-2 grid-cols-2":"mt-3 grid grid-cols-1 gap-2 min-[360px]:grid-cols-2 text-sm font-semibold text-base_two"}>
- <a href="#quotation" onClick={()=>window.dispatchEvent(new CustomEvent("ziprus-select-mineral",{detail:selected}))} className={hero?"rounded-lg bg-base_two px-2 py-3 text-center text-sm font-semibold text-white":"rounded-lg bg-emerald-50 px-3 py-3 text-center hover:bg-emerald-100"}>{hero?"Request a quote":"Request quotation →"}</a>
- <a href={wa} className={hero?"rounded-lg border border-base_two px-2 py-3 text-center text-sm font-semibold text-base_two":"rounded-lg border border-emerald-200 px-3 py-3 text-center hover:bg-emerald-50"}>WhatsApp {hero?"us":"→"}</a>
+ <a href="#quotation" onClick={()=>window.dispatchEvent(new CustomEvent("ziprus-select-mineral",{detail:selected}))} className={hero?"rounded-lg bg-white px-2 py-3 text-center text-sm font-semibold text-base_two hover:bg-emerald-50":"rounded-lg bg-emerald-50 px-3 py-3 text-center hover:bg-emerald-100"}>{hero?"Request a quote":"Request quotation →"}</a>
+ <a href={wa} className={hero?"rounded-lg border border-white/80 px-2 py-3 text-center text-sm font-semibold text-white hover:bg-white/10":"rounded-lg border border-emerald-200 px-3 py-3 text-center hover:bg-emerald-50"}>WhatsApp {hero?"us":"→"}</a>
  </div>;
 }
 

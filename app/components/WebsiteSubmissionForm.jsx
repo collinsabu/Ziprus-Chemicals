@@ -49,7 +49,7 @@ export default function WebsiteSubmissionForm({type, dark=false, initialProduct=
  <label className="flex items-start gap-2 text-xs"><input name="privacy" type="checkbox" required/><span>I have read the <a href="/policy" target="_blank" rel="noopener noreferrer" className="underline">privacy policy</a> and agree to the processing of my submission.</span></label>
  </fieldset>
  <div ref={container} className="max-w-full overflow-hidden"/>
- {!siteKey&&<p className="text-sm">Online submission is not configured yet.</p>}
+ {!siteKey&&<p role="status" className="rounded-lg bg-amber-50 p-3 text-sm text-slate-800">Online verification is unavailable on this website version. Please <a className="font-semibold underline" href="https://wa.me/2347055552429">contact our team on WhatsApp</a> for assistance.</p>}
  {error&&<p role="alert" className="rounded-lg bg-red-50 p-3 text-sm text-red-800">{error}</p>}
  <button type="submit" disabled={busy||!token||!siteKey} className="w-full rounded-full bg-base_color px-5 py-3 font-semibold text-white shadow-sm hover:bg-lime-950 disabled:opacity-50">{busy?"Submitting…":({contact:"Send enquiry",order:"Request order",quotation:"Request quotation",callback:"Request callback",career:"Submit application"})[type]}</button>
  </form>;

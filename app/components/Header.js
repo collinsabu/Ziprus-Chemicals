@@ -15,8 +15,8 @@ export default function Header(){
  useEffect(()=>{const outside=e=>{if(!header.current?.contains(e.target))close();};const key=e=>{if(e.key==="Escape"){if(mobile)toggle.current?.focus();else if(expanded)productToggle.current?.focus();close();}};document.addEventListener("pointerdown",outside);document.addEventListener("keydown",key);return()=>{document.removeEventListener("pointerdown",outside);document.removeEventListener("keydown",key);};},[mobile,expanded]);
  const navLink=([label,href])=><Link key={href} href={href} onClick={close} aria-current={path===href?"page":undefined} className={path===href?"font-semibold text-base_text":"text-white hover:text-base_text"}>{label}</Link>;
  return <header ref={header} className="fixed inset-x-0 top-0 z-[60] shadow-md">
- <div className="h-10 bg-base_two text-white"><div className="mx-auto flex h-full max-w-7xl items-center justify-between gap-3 px-4 text-xs sm:px-6 sm:text-sm"><a href="tel:+2347055552429">+234 705 555 2429</a><a className="hidden sm:block" href="mailto:info@zipruschemicals.com">info@zipruschemicals.com</a><a href="https://blog.zipruschemicals.com/">News &amp; insights</a></div></div>
- <div className="bg-base_color"><div className="mx-auto flex h-20 max-w-7xl items-center justify-between gap-5 px-4 sm:px-6">
+ <div className={(path==="/nairaland"?"h-8 md:h-10":"h-10")+" bg-base_two text-white"}><div className="mx-auto flex h-full max-w-7xl items-center justify-between gap-3 px-4 text-xs sm:px-6 sm:text-sm"><a href="tel:+2347055552429">+234 705 555 2429</a><a className="hidden sm:block" href="mailto:info@zipruschemicals.com">info@zipruschemicals.com</a><a href="https://blog.zipruschemicals.com/">News &amp; insights</a></div></div>
+ <div className="bg-base_color"><div className={"mx-auto flex max-w-7xl items-center justify-between gap-5 px-4 sm:px-6 "+(path==="/nairaland"?"h-16 md:h-20":"h-20")}>
  <Link href="/" onClick={close} aria-label="Ziprus Chemicals home"><Image src={logo} alt="Ziprus Chemicals" width={150} priority/></Link>
  <nav aria-label="Main navigation" className="hidden items-center gap-4 lg:flex">
  {navLink(links[0])}

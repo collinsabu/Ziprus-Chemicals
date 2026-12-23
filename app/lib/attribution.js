@@ -6,8 +6,10 @@ export function captureAttribution(){
  const clean=(v,n=200)=>String(v||"").trim().slice(0,n);
  const source=clean(params.get("utm_source"));
  if(attribution&&!source)return attribution;
+ // Preserve the original landing page when a campaign link carries the same source forward.
+ if(attribution&&source===attribution.source&&clean(params.get("utm_campaign"))===attribution.campaign&&clean(params.get("utm_medium"))===attribution.medium)return attribution;
  let ref="";
  try{const url=new URL(document.referrer);if(url.origin!==window.location.origin&&url.hostname.replace(/^www\./,"")!==window.location.hostname.replace(/^www\./,""))ref=url.hostname;}catch{}
- attribution={source:source||ref||"direct",medium:clean(params.get("utm_medium"))||(ref?"referral":""),campaign:clean(params.get("utm_campaign")),landingPage:clean(window.location.pathname,500)};
+ attribution={source:source||(window.location.pathname==="/nairaland"?"nairaland":ref||"direct"),medium:clean(params.get("utm_medium"))||(window.location.pathname==="/nairaland"?"forum":ref?"referral":""),campaign:clean(params.get("utm_campaign")),landingPage:clean(window.location.pathname,500)};
  return attribution;
 }

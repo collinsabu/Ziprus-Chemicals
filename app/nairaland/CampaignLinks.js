@@ -2,6 +2,12 @@
 import {useEffect,useState} from "react";
 import Link from "next/link";
 import {products} from "../lib/products";
+export function CampaignFocus(){
+ const [grade,setGrade]=useState(null);
+ useEffect(()=>{const requested=new URLSearchParams(window.location.search).get("product");setGrade(products.find(p=>p.href.slice(1)===requested||p.name===requested)||null)},[]);
+ if(!grade)return null;
+ return <section aria-label="Selected mineral" className="mx-auto max-w-7xl px-5 pt-10 md:px-10"><div className="rounded-2xl bg-emerald-50 p-6 md:flex md:items-center md:justify-between md:gap-6"><div><p className="text-xs font-semibold uppercase tracking-widest text-base_two">Your selected mineral</p><h2 className="mt-2 text-2xl font-bold">{grade.name}</h2><p className="mt-2 text-gray-700">{grade.description}</p><a className="mt-3 inline-block font-semibold text-base_two underline" href={"#grade-"+grade.href.slice(1)}>Explore this grade</a></div><CampaignLinks product={grade.name}/></div></section>;
+}
 export default function CampaignLinks({product,hero=false}){
  const [query,setQuery]=useState("");
  useEffect(()=>{setQuery(window.location.search)},[]);
@@ -14,7 +20,7 @@ export default function CampaignLinks({product,hero=false}){
   const value=(params.get(key)||fallback).trim().slice(0,200);
   if(value)out.set(key,value);
  }
- const message="Hello Gloria, I found Ziprus Chemicals through Nairaland and would like information about "+(selected||"industrial minerals")+".";
+ const message="Hello Gloria, I would like information about "+(selected||"industrial minerals")+" (website campaign: "+(out.get("utm_source")==="nairaland"?"Nairaland":"online enquiry")+").";
  const wa="https://wa.me/2347055552429?text="+encodeURIComponent(message);
  return <div className={hero?"flex flex-wrap gap-3":"mt-3 flex flex-wrap gap-4 text-sm font-semibold text-base_two"}>
  <Link href={"/quote?"+out.toString()} className={hero?"rounded-lg bg-base_text px-5 py-3 font-semibold text-base_color":"hover:underline"}>{hero?"Request a quotation":"Request quotation →"}</Link>

@@ -4,19 +4,38 @@ import Script from "next/script";
 import {trackEnquiry} from "../lib/analytics";
 import {captureAttribution} from "../lib/attribution";
 const products=["Pure White Dolomite","Off-White Dolomite","Calcium Carbonate","Superfine Calcium Carbonate","Ultrafine Calcium Carbonate","Coated Calcium Carbonate","Animal Feed Grade Limestone","Glass Grade Limestone","Kaolin","Other"];
+// Keep this public list aligned with Ziprus OS src/constants/industrySegments.js.
+const industrySegments=[
+  "Animal Feed",
+  "Paint",
+  "Glass",
+  "Adhesive",
+  "Plastics",
+  "Tiles & Ceramics",
+  "Cement",
+  "Toothpaste & Oral Care",
+  "Construction",
+  "Agriculture",
+  "Paper",
+  "Pharmaceutical",
+  "Rubber",
+  "Detergent & Soap",
+  "Chemical Manufacturing",
+  "Other",
+];
 const siteKey=process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY;
 export default function WebsiteSubmissionForm({type, dark=false, initialProduct="",compact=false}){
  const [ready,setReady]=useState(false),[token,setToken]=useState(""),[busy,setBusy]=useState(false),[error,setError]=useState(""),[reference,setReference]=useState("");
  const productSelect=useRef(null);
  useEffect(()=>{if(productSelect.current&&products.includes(initialProduct))productSelect.current.value=initialProduct;},[initialProduct]);
  const container=useRef(null),widget=useRef(null),attempt=useRef(null),lock=useRef(false);
- const commercial=["order","quotation"].includes(type),career=type==="career";
+ const commercial=["order","quotation"].includes(type),career=type==="career",registration=type==="registration";
  useEffect(()=>{
   if(!ready||!siteKey||!container.current||!window.turnstile||reference)return;
-  widget.current=window.turnstile.render(container.current,{sitekey:siteKey,size:"flexible",callback:setToken,"expired-callback":()=>setToken(""),"error-callback":()=>{setToken("");setError("Verification unavailable. Please retry.");}});
+  widget.current=window.turnstile.render(container.current,{sitekey:siteKey,size:"flexible",...(registration?{action:"customer_registration"}:{}),callback:setToken,"expired-callback":()=>setToken(""),"error-callback":()=>{setToken("");setError("Verification unavailable. Please retry.");}});
   return ()=>{if(widget.current!=null)window.turnstile.remove(widget.current);widget.current=null;};
- },[ready,reference]);
- const field="bg-white "+"w-full rounded-lg px-3 py-2 text-slate-900 shadow-sm ring-1 ring-gray-300 focus:outline-none focus:ring-2 focus:ring-green-700";
+ },[ready,reference,registration]);
+ const field="bg-white "+"w-full rounded-lg px-3 py-2 text-slate-900 shadow-sm ring-1 ring-gray-300 focus:outline-none focus:ring-2 focus:ring-green-700"+(registration?" min-h-11 text-base sm:text-sm":"");
  async function submit(e){
   e.preventDefault();if(lock.current)return;setError("");
   if(!token){setError("Please complete verification.");return;}
@@ -25,6 +44,7 @@ export default function WebsiteSubmissionForm({type, dark=false, initialProduct=
   const timeout=setTimeout(()=>controller.abort(),25000);
   try{
    const form=new FormData(e.currentTarget),data=Object.fromEntries(form.entries());
+   if(registration)data.privacyAccepted=data.privacy==="on";
    delete data.privacy;
    if(data.quantity) data.quantity=Number(data.quantity);else delete data.quantity;
    if(career){const file=form.get("cv");delete data.cv;if(!file||file.size>2097152||!file.size||file.type!=="application/pdf")throw Error("Please choose a PDF CV up to 2 MiB.");
@@ -37,22 +57,26 @@ export default function WebsiteSubmissionForm({type, dark=false, initialProduct=
   }catch(err){setError(err.name==="AbortError"?"The request is taking longer than expected. Please retry without changing your details so we can avoid duplicate submissions.":err.message||"Unable to submit. Please try again.");}
   finally{clearTimeout(timeout);setBusy(false);lock.current=false;setToken("");if(widget.current!=null){try{window.turnstile?.reset(widget.current);}catch{setError("Please refresh the page if verification does not restart.");}}}
  }
- if(reference)return <div role="status" className="rounded-xl bg-green-50 p-5 text-green-900 shadow-sm"><h3 className="font-bold">Thank you. Your request has been received.</h3><p className="mt-2 break-all text-sm">Reference: {reference}</p><p className="mt-2 text-sm">{type==="order"?"This is an order request, not a confirmed order.":"Our team will review your submission."}</p></div>;
+ if(reference)return <div role="status" className="rounded-xl bg-green-50 p-5 text-green-900 shadow-sm"><h3 className="font-bold">{registration?"Thank you. Your registration has been received.":"Thank you. Your request has been received."}</h3><p className="mt-2 break-all text-sm">Reference: {reference}</p><p className="mt-2 text-sm">{registration?"Our team can review your details. You can return to your WhatsApp conversation.":type==="order"?"This is an order request, not a confirmed order.":"Our team will review your submission."}</p></div>;
  return <form onSubmit={submit} className={"mx-auto w-full max-w-2xl space-y-4 rounded-xl "+(compact?"p-0 shadow-none":"p-4 sm:p-6 shadow-lg")+"  "+(dark?"bg-base_two text-white":compact?"bg-transparent text-slate-900":"bg-white text-slate-900")}>
  <Script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" strategy="afterInteractive" onReady={()=>setReady(true)} onError={()=>setError("Verification could not load.")}/>
  <fieldset disabled={busy} className="space-y-4">
- <div className="grid gap-4 sm:grid-cols-2"><label className="block text-sm">Full name *<input className={field} name="fullName" autoComplete="name" required maxLength={200}/></label>{!career&&<label className="block text-sm">Company {commercial?"*":""}<input className={field} name="companyName" autoComplete="organization" required={commercial} maxLength={200}/></label>}
- <label className="block text-sm">Email {type==="callback"?"":"*"}<input className={field} name="email" type="email" autoComplete="email" required={type!=="callback"} maxLength={254}/></label><label className="block text-sm">Phone *<input className={field} name="phone" type="tel" autoComplete="tel" required maxLength={50}/></label></div>
- {(commercial||type==="callback")&&<label className="block text-sm">Product {commercial?"*":""}<select ref={productSelect} className={field} name="product" defaultValue={products.includes(initialProduct)?initialProduct:""} required={commercial}><option value="">Select product</option>{products.map(p=><option key={p}>{p}</option>)}</select></label>}
+ <div className="grid gap-4 sm:grid-cols-2"><label className="block text-sm">{registration?"First and last name *":"Full name *"}<input className={field} name="fullName" autoComplete="name" required maxLength={200} placeholder={registration?"Your full name":undefined}/></label>{!career&&<label className="block text-sm">{registration?"Company name":"Company"} {commercial||registration?"*":""}<input className={field} name="companyName" autoComplete="organization" required={commercial||registration} maxLength={200}/></label>}
+ {registration?<><label className="block text-sm">{registration?"WhatsApp number *":"Phone *"}<input className={field} name="phone" type="tel" autoComplete="tel" required maxLength={50} placeholder={registration?"+234 801 234 5678":undefined}/></label><label className="block text-sm">Email {registration?"(optional)":type==="callback"?"":"*"}<input className={field} name="email" type="email" autoComplete="email" required={type!=="callback"&&!registration} maxLength={254}/></label></>:<><label className="block text-sm">Email {registration?"(optional)":type==="callback"?"":"*"}<input className={field} name="email" type="email" autoComplete="email" required={type!=="callback"&&!registration} maxLength={254}/></label><label className="block text-sm">{registration?"WhatsApp number *":"Phone *"}<input className={field} name="phone" type="tel" autoComplete="tel" required maxLength={50} placeholder={registration?"+234 801 234 5678":undefined}/></label></>}</div>
+ {registration&&<>
+ <label className="block text-sm">Industry *<select name="industrySegment" className={field} required defaultValue=""><option value="">Select your industry</option>{industrySegments.map(industry=><option key={industry}>{industry}</option>)}</select></label>
+ <div className="grid gap-4 sm:grid-cols-2"><label className="block text-sm">Country *<input className={field} name="country" autoComplete="country-name" defaultValue="Nigeria" required maxLength={100}/></label><label className="block text-sm">State / region *<input className={field} name="state" autoComplete="address-level1" placeholder="e.g. Lagos" required maxLength={100}/></label></div>
+ </>}
+ {(commercial||type==="callback"||registration)&&<label className="block text-sm">{registration?"Product of interest (optional)":"Product"} {commercial?"*":""}<select ref={productSelect} className={field} name="product" defaultValue={products.includes(initialProduct)?initialProduct:""} required={commercial}><option value="">Select product</option>{products.map(p=><option key={p}>{p}</option>)}</select></label>}
  {commercial&&<div className="grid gap-4 sm:grid-cols-2"><label className="block text-sm">Estimated quantity (tonnes) {type==="order"?"*":"(optional)"}<input className={field} name="quantity" type="number" min="0.001" max="1000000" step="any" required={type==="order"}/></label><label className="block text-sm">Delivery location *<input className={field} name="deliveryLocation" required maxLength={500}/></label></div>}
  {career&&<><label className="block text-sm">Position *<input className={field} name="position" required maxLength={200}/></label><label className="block text-sm">CV (PDF, up to 2 MiB) *<input className={field} name="cv" type="file" accept="application/pdf,.pdf" required/></label></>}
- <label className="block text-sm">{career?"Cover letter":"Message / requirements"} {type==="contact"?"*":""}<textarea className={field} name="message" rows={3} maxLength={10000} required={type==="contact"}/></label>
+ {!registration&&<label className="block text-sm">{career?"Cover letter":"Message / requirements"} {type==="contact"?"*":""}<textarea className={field} name="message" rows={3} maxLength={10000} required={type==="contact"}/></label>}
  <div className="hidden" aria-hidden="true"><input name="website" tabIndex={-1} autoComplete="off"/></div>
- <label className="flex items-start gap-2 text-xs"><input name="privacy" type="checkbox" required/><span>I have read the <a href="/policy" target="_blank" rel="noopener noreferrer" className="underline">privacy policy</a> and agree to the processing of my submission.</span></label>
+ <label className="flex items-start gap-2 text-xs"><input name="privacy" type="checkbox" required/><span>I have read the <a href="/policy" target="_blank" rel="noopener noreferrer" className="underline">privacy policy</a> {registration?"and agree that Ziprus Chemicals may use my details to manage customer enquiries.":"and agree to the processing of my submission."}</span></label>
  </fieldset>
  <div ref={container} className="max-w-full overflow-hidden"/>
  {!siteKey&&<p role="status" className="rounded-lg bg-amber-50 p-3 text-sm text-slate-800">Online verification is unavailable on this website version. Please <a className="font-semibold underline" href="https://wa.me/2347055552429">contact our team on WhatsApp</a> for assistance.</p>}
  {error&&<p role="alert" className="rounded-lg bg-red-50 p-3 text-sm text-red-800">{error}</p>}
- <button type="submit" disabled={busy||!token||!siteKey} className="w-full rounded-lg bg-base_two px-5 py-3 font-semibold text-white shadow-sm hover:bg-lime-950 disabled:opacity-50">{busy?"Submitting…":({contact:"Send enquiry",order:"Request order",quotation:"Request quotation",callback:"Request callback",career:"Submit application"})[type]}</button>
+ <button type="submit" disabled={busy||!token||!siteKey} className="w-full rounded-lg bg-base_two px-5 py-3 font-semibold text-white shadow-sm hover:bg-lime-950 disabled:opacity-50">{busy?"Submitting…":({contact:"Send enquiry",order:"Request order",quotation:"Request quotation",callback:"Request callback",career:"Submit application", registration:"Submit registration"})[type]}</button>
  </form>;
 }

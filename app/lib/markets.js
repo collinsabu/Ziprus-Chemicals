@@ -20,10 +20,18 @@ export const markets = [
     ]
   },
   {
+    "slug": "guinea",
+    "name": "Guinea-Conakry",
+    "intro": "Découvrez notre offre de calcaire pour alimentation animale, carbonate de calcium et dolomie pour les fabricants et distributeurs guinéens. French and English supply enquiries.",
+    "dedicatedPage": true,
+    "areas": "Conakry and other destinations in the Republic of Guinea",
+    "notes": ["Confirm grade, tonnage, technical documentation and import and transport requirements."]
+  },
+  {
     "slug": "west-africa",
     "name": "West Africa",
     "intro": "We welcome regional supply enquiries from manufacturers and distributors seeking industrial minerals from Nigeria.",
-    "areas": "Benin, Togo, Côte d’Ivoire and other regional markets",
+    "areas": "Benin, Togo, Côte d’Ivoire, Guinea and other regional markets",
     "notes": [
       "Confirm destination-country import requirements and applicable trade documentation.",
       "Agree transport, payment and delivery terms before placing an order."

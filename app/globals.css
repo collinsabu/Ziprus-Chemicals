@@ -103,3 +103,46 @@
 body { background: #fff; color: #032C26; }
 a:focus-visible, button:focus-visible { outline: 3px solid #0CC76D; outline-offset: 4px; }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; } }
+
+/* Immediate, non-blocking click feedback; no polling or extra requests. */
+a[href]:active, button:not(:disabled):active, summary:active {
+  opacity: .72;
+}
+button:disabled { cursor: not-allowed; }
+.ziprus-navigation-feedback {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 110;
+  pointer-events: none;
+}
+.ziprus-navigation-bar {
+  height: 3px;
+  width: 100%;
+  background: #0cc76d;
+  transform-origin: left;
+  animation: ziprus-navigation-travel 1.35s ease-in-out infinite;
+  box-shadow: 0 1px 5px #0cc76d66;
+}
+.ziprus-navigation-label {
+  display: block;
+  width: max-content;
+  margin: 8px auto 0;
+  padding: 6px 14px;
+  border-radius: 8px;
+  background: #032c26;
+  color: white;
+  font-size: .875rem;
+  box-shadow: 0 3px 12px #032c2633;
+  animation: ziprus-navigation-label-in .15s .4s both;
+}
+@keyframes ziprus-navigation-travel {
+  0% { transform: scaleX(.12); }
+  70%, 100% { transform: scaleX(.9); }
+}
+@keyframes ziprus-navigation-label-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ziprus-navigation-bar, .ziprus-navigation-label { animation: none; }
+}

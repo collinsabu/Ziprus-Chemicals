@@ -2,77 +2,44 @@
 
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Navigation, Pagination, Autoplay } from "swiper/modules";
-
 import "swiper/css";
 import "swiper/css/navigation";
 import "swiper/css/pagination";
 import "swiper/css/autoplay";
-import "./carousel.css"; // 👈 Add this line
+import "./carousel.css";
 
-const ImageCarousel = () => {
-  const desktopImages = [
-    "/images/chemical1.jpg",
-    "/images/chemical2.jpg",
-    "/images/chemical3.jpg",
-    "/images/chemical4.jpg",
-  ];
+const slides = [1, 2, 3, 4];
 
-  const mobileImages = [
-    "/images/chemical1-mobile.jpg",
-    "/images/chemical2-mobile.jpg",
-    "/images/chemical3-mobile.jpg",
-    "/images/chemical4-mobile.jpg",
-  ];
-
+export default function ImageCarousel() {
   return (
     <div className="w-full bg-base_color">
-      
-      {/* ================= DESKTOP CAROUSEL ================= */}
-      <div className="hidden md:block">
-        <Swiper
-          modules={[Navigation, Pagination, Autoplay]}
-          slidesPerView={1}
-          navigation
-          pagination={{ clickable: true }}
-          autoplay={{ delay: 3000 }}
-          loop
-          className="w-full h-[600px] custom-swiper"
-        >
-          {desktopImages.map((image, index) => (
-            <SwiperSlide key={index}>
-              <img
-                src={image}
-                alt={`Desktop slide ${index + 1}`}
+      <Swiper
+        modules={[Navigation, Pagination, Autoplay]}
+        slidesPerView={1}
+        navigation
+        pagination={{ clickable: true }}
+        autoplay={{ delay: 3000 }}
+        lazyPreloadPrevNext={1}
+        loop
+        className="w-full h-[280px] md:h-[600px] custom-swiper"
+      >
+        {slides.map((number, index) => (
+          <SwiperSlide key={number}>
+            <picture className="block h-full w-full">
+              <source media="(max-width: 767px)" srcSet={`/images/chemical${number}-mobile.jpg`} />
+              {/* Only load the appropriate mobile or desktop image for each slide. */}
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={`/images/chemical${number}.jpg`}
+                alt={`Ziprus Chemicals promotional banner ${number}`}
+                loading={index === 0 ? "eager" : "lazy"}
+                fetchPriority={index === 0 ? "high" : "low"}
+                decoding="async"
                 className="w-full h-full object-cover"
               />
-            </SwiperSlide>
-          ))}
-        </Swiper>
-      </div>
-
-      {/* ================= MOBILE CAROUSEL ================= */}
-      <div className="block md:hidden">
-        <Swiper
-          modules={[Pagination, Autoplay]}
-          slidesPerView={1}
-          pagination={{ clickable: true }}
-          autoplay={{ delay: 3000 }}
-          loop
-          className="w-full h-[280px] custom-swiper"
-        >
-          {mobileImages.map((image, index) => (
-            <SwiperSlide key={index}>
-              <img
-                src={image}
-                alt={`Mobile slide ${index + 1}`}
-                className="w-full h-full object-cover"
-              />
-            </SwiperSlide>
-          ))}
-        </Swiper>
-      </div>
+            </picture>
+          </SwiperSlide>
+        ))}
+      </Swiper>
     </div>
   );
-};
-
-export default ImageCarousel;
+}

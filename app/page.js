@@ -1,5 +1,5 @@
 import Image from "next/image";
-import dynamic from "next/dynamic";
+import OrderForm from "./OrderForm";
 import {industries} from "./lib/industries";
 import Link from "next/link";
 
@@ -7,11 +7,6 @@ import ImageCarousel from "./components/ImageCarousel";
 import UltrafinePromoSection from "../app/components/UltrafinePromoSection";
 
 //import from react icons
-
-// Dynamically import OrderForm to reduce initial bundle size
-const OrderForm = dynamic(() => import("./OrderForm"), {
-  ssr: false,
-});
 
 export const metadata = {
   title: "Calcium Carbonate, Dolomite & Limestone Supplier in Nigeria | Ziprus Chemicals",

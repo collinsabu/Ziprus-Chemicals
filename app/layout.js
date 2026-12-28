@@ -1,4 +1,6 @@
 import "./globals.css";
+import { Suspense } from "react";
+import NavigationFeedback from "./components/NavigationFeedback";
 import StructuredData from "./components/StructuredData";
 import CampaignAttribution from "./components/CampaignAttribution";
 import AnalyticsConsent from "./components/AnalyticsConsent";
@@ -60,6 +62,7 @@ export default function RootLayout({ children }) {
         <StructuredData data={organization}/>
         <StructuredData data={website}/>
         <CampaignAttribution />
+        <Suspense fallback={null}><NavigationFeedback /></Suspense>
         <Header />
         {children}
           <CallbackPopup />

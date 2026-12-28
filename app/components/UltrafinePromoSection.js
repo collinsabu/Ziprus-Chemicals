@@ -1,6 +1,3 @@
-"use client";
-
-import { motion } from "framer-motion";
 import Link from "next/link";
 
 export default function UltrafinePromoSection() {
@@ -9,28 +6,21 @@ export default function UltrafinePromoSection() {
       <div className="max-w-7xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
 
         {/* 🎥 Video */}
-        <motion.div
-          initial={{ opacity: 0, x: -30 }}
-          whileInView={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.6 }}
-          viewport={{ once: true }}
+        <div
           className="relative w-full aspect-video rounded-2xl overflow-hidden shadow-xl border border-[#035145]"
         >
           <iframe
             className="w-full h-full"
             src="https://www.youtube.com/embed/YOUR_VIDEO_ID"
             title="Ultrafine Calcium Carbonate Production"
+            loading="lazy"
             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
             allowFullScreen
           />
-        </motion.div>
+        </div>
 
         {/* 📢 Promo Content */}
-        <motion.div
-          initial={{ opacity: 0, x: 30 }}
-          whileInView={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.6, delay: 0.1 }}
-          viewport={{ once: true }}
+        <div
           className="relative bg-[#035145] rounded-2xl p-8 shadow-xl overflow-hidden"
         >
           {/* Decorative Accent */}
@@ -69,11 +59,13 @@ export default function UltrafinePromoSection() {
               <img
                 src="/images/ultrafine-promo.png"
                 alt="Ultrafine Calcium Carbonate"
-                className="w-48 drop-shadow-xl animate-float"
+                loading="lazy"
+                decoding="async"
+                className="w-48 drop-shadow-xl"
               />
             </div>
           </div>
-        </motion.div>
+        </div>
 
       </div>
     </section>
